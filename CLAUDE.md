@@ -115,8 +115,9 @@ This is a vanilla HTML/CSS/JS sourdough baking website. **No frameworks. No buil
 ├── guinness.html           # Guinness sourdough loaf (water replaced with Guinness)
 ├── salami-cheese.html      # Salami and cheese inclusion loaf (covers inclusion technique)
 ├── pizza.html              # Sourdough pizza dough, two-day cold ferment, Ooni-focused
-├── about.html              # About the author
-├── 404.html                # Custom 404 error page
+├── about.html              # About the author (Start Here cards up top, #contact anchor)
+├── video-*.html            # 7 video watch pages (one per MP4), VideoObject + BreadcrumbList
+├── 404.html                # Custom 404 error page + JS fallback redirects for old URLs
 ├── privacy-policy.html     # Privacy policy (noindex - for Pinterest app review)
 ├── style.css               # All styles
 ├── script.js               # All interactivity
@@ -258,6 +259,15 @@ python3 -m http.server 8001  # Try different port
 ---
 
 ## Recent Major Changes
+- **2026-12-08**: Search Console / GA4 review fixes (branch `seo-ai-fixes-2026-12`)
+  - **Titles + meta descriptions** rewritten on recipe, discard, ideas, troubleshooting to match real queries (timeline, discard pancakes/crackers, stale bread, dense/flat/gummy)
+  - **At a Glance blocks** (`.at-a-glance` + `.timeline-table` in style.css): recipe.html gets a summary + example day-by-day timeline; discard.html gets a summary + table of discard amount and time per recipe. These are the main extraction targets for AI answer engines
+  - **FAQ**: 4 new timeline/schedule Q&As on recipe.html, 3 on discard.html, visible + FAQPage JSON-LD kept in step
+  - **Video watch pages**: 7 new `video-*.html` pages, one per MP4, each with VideoObject (duration, thumbnail, contentUrl) + BreadcrumbList. Fixes GSC "video is not on a watch page". Host pages link to them from the video figcaption. sitemap.xml now uses the Google video sitemap namespace for these. Not added to nav on purpose
+  - **ideas.html** reordered: stale bread (the search intent) first with a short-answer box, fresh ideas moved below. H1 now matches the title
+  - **about.html**: short lead, loaf photo and three Start Here cards (`.start-here`) above the story
+  - **404.html**: JS fallback redirects for `/boughtstarter`, `/techniques`, `/tips`, `/contact` (to `/about#contact`). Real 301s still belong in Cloudflare Redirect Rules
+  - **Etsy click tracking**: script.js sends `zaraz.track('etsy_click', {link_url})` on any etsy.com link click. GA4 (G-HBY4GWTTJR) is injected by Cloudflare Zaraz, so **never add a gtag snippet to the HTML** (double counting)
 - **2026-11-11**: Fixed GSC Product snippets / Merchant listings "missing price" errors on `starter.html`
   - Added `price` + `priceCurrency: EUR` to both Offers (live starter **€5.45**, dried flakes **€2.25**, taken from the Etsy shop page on this date)
   - Live starter Offer `url` now points at its specific listing (`https://www.etsy.com/ie/listing/4453942186`) instead of the shop homepage
@@ -383,7 +393,7 @@ python3 -m http.server 8001  # Try different port
 
 ---
 
-**Last Updated**: 2026-09-27 (AI answer-engine optimization: robots.txt AI crawler allowlist, llms.txt rewrite, Product/Offer schema for starter, FAQPage + video schema on recipe.html)
+**Last Updated**: 2026-12-08 (GSC/GA4 review fixes: titles, At a Glance blocks, FAQs, video watch pages, redirects, Etsy click event)
 **Current Site Status**: Production-ready, WCAG 2.1 Level A compliant
 **Known Issues**: None blocking. See TODO.md for planned improvements.
 
@@ -391,7 +401,8 @@ python3 -m http.server 8001  # Try different port
 - **Target keyword cluster**: "foolproof sourdough bread recipe" and variants - Google already associates the site with this
 - **Canonical domain**: https://basicloaf.com/ (no www) - Cloudflare 301 redirect in place for www
 - **All URLs are clean** (no .html extension) - canonicals, og:url, sitemap, and breadcrumb schema all consistent
-- **FAQPage schema** on: advice.html, starter.html, ideas.html, bought-starter.html, troubleshooting.html
+- **FAQPage schema** on: advice.html, starter.html, ideas.html, bought-starter.html, troubleshooting.html, recipe.html, discard.html, dehydrating-starter.html
+- **Analytics**: GA4 via Cloudflare Zaraz (no tag in the repo). Custom event `etsy_click` from script.js
 - **Biggest remaining SEO lever**: backlinks - site has very few external links pointing to it
 - **Cloudflare Redirect Rules**: `/techniques`, `/tips` (and .html variants) → 301 → `/advice` (configured 2026-03-23)
 - **GSC baseline** (Nov 2025 - Feb 2026): 8 clicks, 242 impressions, avg position 25.7

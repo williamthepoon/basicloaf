@@ -5,6 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
+    <script>
+    // Fallback redirects for old or mistyped URLs that still get visits.
+    // Proper 301s belong in Cloudflare Redirect Rules; this catches anything that reaches the 404 page.
+    (function () {
+        var map = {
+            '/boughtstarter': '/bought-starter',
+            '/bought_starter': '/bought-starter',
+            '/techniques': '/advice',
+            '/tips': '/advice',
+            '/contact': '/about#contact'
+        };
+        var path = window.location.pathname.toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '');
+        if (map[path]) {
+            window.location.replace(map[path]);
+        }
+    })();
+    </script>
     <link rel="icon" type="image/png" href="images/logo.png">
     <title>Page Not Found | Basic Loaf</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">

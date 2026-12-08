@@ -153,6 +153,19 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // --- Etsy click tracking ---
+    // GA4 is loaded by Cloudflare Zaraz (not by this site), so send the event
+    // through zaraz.track. The guard keeps this harmless if Zaraz is off.
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.href || '';
+        if (!/^https?:\/\/([a-z0-9-]+\.)*etsy\.com(\/|$)/i.test(href)) return;
+        if (window.zaraz) {
+            window.zaraz.track('etsy_click', { link_url: href });
+        }
+    });
+
     // --- Footer Year Update ---
     const yearElement = document.getElementById('year');
     if (yearElement) {

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 
   <url>
     <loc>https://basicloaf.com/</loc>
@@ -8,7 +9,7 @@
   </url>
   <url>
     <loc>https://basicloaf.com/recipe</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -33,22 +34,22 @@
   </url>
   <url>
     <loc>https://basicloaf.com/advice</loc>
-    <lastmod>2026-03-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://basicloaf.com/troubleshooting</loc>
-    <lastmod>2026-03-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://basicloaf.com/ideas</loc>
-    <lastmod>2026-03-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://basicloaf.com/discard</loc>
-    <lastmod>2026-03-23</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -58,23 +59,115 @@
   </url>
   <url>
     <loc>https://basicloaf.com/guinness</loc>
-    <lastmod>2026-05-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://basicloaf.com/salami-cheese</loc>
-    <lastmod>2026-05-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://basicloaf.com/pizza</loc>
-    <lastmod>2026-05-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://basicloaf.com/about</loc>
-    <lastmod>2026-03-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://basicloaf.com/video-stretch-and-fold</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <video:video>
+      <video:thumbnail_loc>https://basicloaf.com/images/after-stretch-fold-2.jpg</video:thumbnail_loc>
+      <video:title>How to Stretch and Fold Sourdough Dough</video:title>
+      <video:description>A 23-second video showing one set of stretch and folds on sourdough dough during bulk fermentation: wet hands, lift one side, fold it over, turn the bowl and repeat.</video:description>
+      <video:content_loc>https://basicloaf.com/videos/sourdough-stretch-and-fold-technique.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2025-06-07</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://basicloaf.com/video-shaping-and-banneton</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <video:video>
+      <video:thumbnail_loc>https://basicloaf.com/images/windowpane-test.jpg</video:thumbnail_loc>
+      <video:title>How to Shape Sourdough and Put It in a Banneton</video:title>
+      <video:description>A video of the full sourdough shaping process: letter folds, building surface tension on the worktop, and placing the dough seam side up in a floured banneton.</video:description>
+      <video:content_loc>https://basicloaf.com/videos/sourdough-shaping-and-banneton-technique.mp4</video:content_loc>
+      <video:duration>79</video:duration>
+      <video:publication_date>2025-06-07</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://basicloaf.com/video-scoring</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <video:video>
+      <video:thumbnail_loc>https://basicloaf.com/images/fresh-loaf.jpg</video:thumbnail_loc>
+      <video:title>How to Score Sourdough Bread</video:title>
+      <video:description>A short video showing one confident score across a cold, proofed sourdough loaf with a lame, just before it goes into the Dutch oven.</video:description>
+      <video:content_loc>https://basicloaf.com/videos/sourdough-bread-scoring-technique.mp4</video:content_loc>
+      <video:duration>4</video:duration>
+      <video:publication_date>2025-06-07</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://basicloaf.com/video-guinness-scoring</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <video:video>
+      <video:thumbnail_loc>https://basicloaf.com/images/guinness-loaf.jpg</video:thumbnail_loc>
+      <video:title>Scoring a Guinness Sourdough Loaf</video:title>
+      <video:description>An 11-second video of a cold-proofed Guinness sourdough loaf being turned out onto parchment and scored before baking in a Dutch oven.</video:description>
+      <video:content_loc>https://basicloaf.com/videos/guinness-scoring.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-05-03</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://basicloaf.com/video-salami-lid-off</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <video:video>
+      <video:thumbnail_loc>https://basicloaf.com/images/salami-loaf.jpg</video:thumbnail_loc>
+      <video:title>Taking the Lid Off a Salami and Cheese Sourdough</video:title>
+      <video:description>A 9-second video of the Dutch oven lid coming off a salami and cheese sourdough after 25 minutes, showing the pale, risen loaf before the final browning.</video:description>
+      <video:content_loc>https://basicloaf.com/videos/salami-lid-off.mp4</video:content_loc>
+      <video:duration>9</video:duration>
+      <video:publication_date>2026-05-03</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://basicloaf.com/video-pizza-ooni-baking</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <video:video>
+      <video:thumbnail_loc>https://basicloaf.com/images/pizza-finished.jpg</video:thumbnail_loc>
+      <video:title>Sourdough Pizza Cooking in an Ooni</video:title>
+      <video:description>A 5-second video of a sourdough pizza cooking in an Ooni pizza oven at around 400°C, with the flame charring the crust.</video:description>
+      <video:content_loc>https://basicloaf.com/videos/pizza-ooni-baking.mp4</video:content_loc>
+      <video:duration>5</video:duration>
+      <video:publication_date>2026-05-03</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://basicloaf.com/video-pizza-ooni-peel</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <video:video>
+      <video:thumbnail_loc>https://basicloaf.com/images/pizza-hero.jpg</video:thumbnail_loc>
+      <video:title>Taking a Sourdough Pizza Out of the Ooni</video:title>
+      <video:description>A 5-second video of a finished sourdough pizza being lifted out of an Ooni pizza oven on a peel.</video:description>
+      <video:content_loc>https://basicloaf.com/videos/pizza-ooni-launch.mp4</video:content_loc>
+      <video:duration>5</video:duration>
+      <video:publication_date>2026-05-03</video:publication_date>
+    </video:video>
   </url>
 
 </urlset>

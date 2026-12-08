@@ -1891,3 +1891,93 @@ figcaption {
         flex-direction: column;
     }
 }
+/* At a Glance summary + timeline table (recipe, discard) - added 2026-12-08 */
+.at-a-glance {
+    background: var(--warm-bg-subtle);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.at-a-glance h2 {
+    margin-top: 0;
+}
+
+.timeline-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    margin-top: 1rem;
+}
+
+.timeline-table caption {
+    text-align: left;
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    padding-bottom: 0.5rem;
+}
+
+.timeline-table th,
+.timeline-table td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--accent-light);
+    vertical-align: top;
+}
+
+.timeline-table th {
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--heading-color);
+}
+
+@media (max-width: 600px) {
+    .at-a-glance {
+        padding: 1rem;
+    }
+
+    .timeline-table {
+        font-size: 0.875rem;
+    }
+
+    .timeline-table th,
+    .timeline-table td {
+        padding: 0.4rem 0.35rem;
+    }
+}
+
+/* Start Here cards (about page) */
+.start-here {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1.25rem 0 1.5rem;
+}
+
+.start-here a {
+    flex: 1 1 180px;
+    display: block;
+    background: var(--warm-bg-subtle);
+    border: 1px solid var(--accent-light);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.start-here a strong {
+    display: block;
+    color: var(--link-color);
+    margin-bottom: 0.25rem;
+}
+
+.start-here a:hover,
+.start-here a:focus {
+    border-color: var(--accent-color);
+}
+
+.lead {
+    font-size: 1.15rem;
+    line-height: 1.6;
+}

@@ -112,6 +112,7 @@ This is a vanilla HTML/CSS/JS sourdough baking website. **No frameworks. No buil
 ├── ideas.html              # Recipe variations and uses for bread
 ├── discard.html            # Sourdough discard recipes (8 recipes)
 ├── dehydrating-starter.html # How to dehydrate starter into flakes for backup/Etsy
+├── shipped-to.html         # World map of countries starter has shipped to (inline SVG, linked from bought-starter only)
 ├── guinness.html           # Guinness sourdough loaf (water replaced with Guinness)
 ├── salami-cheese.html      # Salami and cheese inclusion loaf (covers inclusion technique)
 ├── pizza.html              # Sourdough pizza dough, two-day cold ferment, Ooni-focused
@@ -259,6 +260,12 @@ python3 -m http.server 8001  # Try different port
 ---
 
 ## Recent Major Changes
+- **2026-12-09**: Shipped-countries map page (`shipped-to.html`)
+  - Inline SVG world map (Natural Earth 110m, public domain, Equal Earth projection, no Antarctica). Each country is a `<path id="map-xx">` (ISO alpha-2, lower case) with a `<title>` tooltip. No JavaScript
+  - Two colours only: `.shipped` paths use `--accent-color`, others `--border-color`. Small countries (CY, EE, LV) also get a `.map-marker` dot. Styles under "Shipped-To Map Page" at the end of style.css
+  - **To add a country**: add `class="shipped"` to its path, change its `<title>` to "Name - shipped", add it to the country list, update the count (page + llms.txt)
+  - Country data from Etsy Shop Manager completed orders (25 countries as of 2026-12-09)
+  - Linked only from a 4th "Keep Reading" card on bought-starter.html, plus sitemap.xml and llms.txt. Not in nav or footer on purpose (same as video pages)
 - **2026-12-08**: Search Console / GA4 review fixes (branch `seo-ai-fixes-2026-12`)
   - **Titles + meta descriptions** rewritten on recipe, discard, ideas, troubleshooting to match real queries (timeline, discard pancakes/crackers, stale bread, dense/flat/gummy)
   - **At a Glance blocks** (`.at-a-glance` + `.timeline-table` in style.css): recipe.html gets a summary + example day-by-day timeline; discard.html gets a summary + table of discard amount and time per recipe. These are the main extraction targets for AI answer engines

@@ -1981,3 +1981,147 @@ figcaption {
     font-size: 1.15rem;
     line-height: 1.6;
 }
+
+/* --- Shipped-To Map Page (shipped-to.html) --- */
+/* To add a country: give its <path> class="shipped" in the SVG and add it to the country list */
+.shipping-count {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 1.2em;
+    color: var(--secondary-color);
+    margin: 1.5em 0 1em;
+}
+
+.shipping-count-number {
+    display: block;
+    font-size: 3.2em;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent-dark);
+}
+
+.shipping-map-card {
+    background-color: var(--warm-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.5em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.shipping-map {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.shipping-map path {
+    fill: var(--border-color);
+    stroke: var(--content-bg);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    transition: fill 0.2s ease;
+}
+
+.shipping-map path.shipped,
+.shipping-map .map-marker {
+    fill: var(--accent-color);
+}
+
+.shipping-map path:hover {
+    fill: var(--secondary-color);
+}
+
+.shipping-map path.shipped:hover,
+.shipping-map .map-marker:hover {
+    fill: var(--accent-dark);
+}
+
+.shipping-map .map-marker {
+    stroke: var(--content-bg);
+    stroke-width: 1.5;
+}
+
+.map-legend {
+    display: flex;
+    justify-content: center;
+    gap: 2em;
+    list-style: none;
+    padding: 0;
+    margin: 1em 0 0;
+    font-size: 0.95em;
+}
+
+.map-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0;
+}
+
+.legend-swatch {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+}
+
+.legend-shipped {
+    background-color: var(--accent-color);
+}
+
+.legend-not-shipped {
+    background-color: var(--border-color);
+}
+
+.map-note {
+    font-size: 0.9em;
+    color: var(--secondary-color);
+    text-align: center;
+    margin-top: 0.8em;
+}
+
+.country-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5em;
+}
+
+.country-group {
+    background-color: var(--warm-bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.2em 1.5em;
+}
+
+.country-group h3 {
+    margin-top: 0;
+    margin-bottom: 0.4em;
+    font-size: 1.1em;
+}
+
+.country-group h3:not(:first-child) {
+    margin-top: 1em;
+}
+
+.country-group ul {
+    margin: 0;
+    padding-left: 1.2em;
+}
+
+.country-group li {
+    margin-bottom: 0.2em;
+}
+
+@media (max-width: 600px) {
+    .shipping-map-card {
+        padding: 0.75em;
+    }
+
+    .shipping-count-number {
+        font-size: 2.6em;
+    }
+
+    .country-group ul {
+        columns: 2;
+    }
+}

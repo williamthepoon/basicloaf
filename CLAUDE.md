@@ -93,7 +93,7 @@ This is a vanilla HTML/CSS/JS sourdough baking website. **No frameworks. No buil
 | **CSS** | Vanilla CSS | Custom properties for theming, Fraunces (headings) + Source Sans 3 (body) from Google Fonts |
 | **JavaScript** | Vanilla ES6+ | Recipe scaler, mobile menu, no libraries |
 | **Build System** | None | Static site, no compilation |
-| **Deployment** | Git push | GitHub Pages or similar static host |
+| **Deployment** | Git push | Cloudflare Pages, auto-deploys on every push to `main` |
 | **Schema** | JSON-LD | Recipe, HowTo, FAQPage, Organization, BreadcrumbList |
 
 ---
@@ -393,7 +393,7 @@ python3 -m http.server 8001  # Try different port
 
 ---
 
-**Last Updated**: 2026-12-08 (GSC/GA4 review fixes: titles, At a Glance blocks, FAQs, video watch pages, redirects, Etsy click event)
+**Last Updated**: 2026-12-09 (documented hosting, Zaraz analytics setup, Cloudflare redirects, GSC validation)
 **Current Site Status**: Production-ready, WCAG 2.1 Level A compliant
 **Known Issues**: None blocking. See TODO.md for planned improvements.
 
@@ -402,9 +402,12 @@ python3 -m http.server 8001  # Try different port
 - **Canonical domain**: https://basicloaf.com/ (no www) - Cloudflare 301 redirect in place for www
 - **All URLs are clean** (no .html extension) - canonicals, og:url, sitemap, and breadcrumb schema all consistent
 - **FAQPage schema** on: advice.html, starter.html, ideas.html, bought-starter.html, troubleshooting.html, recipe.html, discard.html, dehydrating-starter.html
-- **Analytics**: GA4 via Cloudflare Zaraz (no tag in the repo). Custom event `etsy_click` from script.js
+- **Hosting**: Cloudflare Pages, auto-deploys on push to `main`. Anything pushed to main goes live
+- **Analytics**: GA4 (`G-HBY4GWTTJR`) is injected by Cloudflare Zaraz, not by the HTML. Never add a gtag snippet to any page (double counting). Zaraz blocking trigger "Not main site (block)" stops GA firing on the `ha` and `caloriez` subdomains. Custom event `etsy_click` is sent from script.js via `zaraz.track('etsy_click', {link_url})`; mark it as a key event in GA4 once the first click shows up
+- **Analytics gotcha**: if a home network's DNS blocker (Pi-hole etc.) blocks Google Analytics, your own visits and test clicks won't appear in GA4 Realtime. Test from mobile data before assuming tracking is broken
 - **Biggest remaining SEO lever**: backlinks - site has very few external links pointing to it
-- **Cloudflare Redirect Rules**: `/techniques`, `/tips` (and .html variants) → 301 → `/advice` (configured 2026-03-23)
+- **Cloudflare Redirect Rules** (all 301): `www.basicloaf.com` to `basicloaf.com`; `/techniques`, `/techniques.html`, `/tips`, `/tips.html` to `/advice`; `/boughtstarter` to `/bought-starter`; `/contact` to `/about`. 404.html also has JS fallbacks for these, but the Cloudflare rules are the real fix. Add new redirects there, not in the repo
+- **Search Console**: Product snippet "missing price" fix (starter.html) submitted for validation 2026-12-08. Check the result in GSC
 - **GSC baseline** (Nov 2025 - Feb 2026): 8 clicks, 242 impressions, avg position 25.7
 
 ## GSC Review Log
@@ -413,4 +416,5 @@ Review GSC every 4 weeks. Export Queries, Pages, and Coverage CSVs each time. Ke
 | Date | Clicks | Impressions | Avg Position | Notes |
 |------|--------|-------------|--------------|-------|
 | 2026-03-02 | 12 | 500 | ~15 | Baseline after audit. Fixed: internal .html links, schema, titles, meta descriptions. Pages indexed: 10. Non-indexed: 23 (mostly .html redirects). |
+| 2026-12-08 | - | - | - | GSC + GA4 review. Shipped commit 0d07311 (titles, At a Glance, FAQs, video watch pages, ideas/about rework, Etsy click tracking). Product price fix validation started. |
 | 2026-03-30 | - | - | - | Next review due. Watch: recipe.html for "foolproof sourdough bread recipe", ideas.html CTR, indexed count. |

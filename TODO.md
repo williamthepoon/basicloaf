@@ -1,6 +1,10 @@
 # Basic Loaf - TODO
 
 ## Active Work
+- In GA4, mark `etsy_click` as a key event once the first click appears (Admin > Events)
+- Check GSC validation result for the starter.html Product price fix (started 2026-12-08)
+- Verify guesses from the 2026-12-08 SEO pass: discard.html table times per recipe, the "16-18 hours at the quickest" timeline claim on recipe.html, and the video thumbnails used in the video-*.html VideoObject markup
+- Browser-check layout of the new At a Glance blocks, timeline tables, video pages and about.html Start Here cards on mobile and desktop (not checked yet)
 - Monitor GSC for canonical/duplicate issues to clear after 2026-02-11 SEO fixes
 - Request indexing for troubleshooting.html in GSC
 
@@ -20,6 +24,8 @@
 - Create downloadable sourdough diary guide PDF
 
 ## Done (Recent)
+- ✅ GSC/GA4 review fixes: titles, At a Glance blocks, FAQs, 7 video watch pages, ideas/about rework, Etsy click tracking (2026-12-08)
+- ✅ Cloudflare 301s for /boughtstarter and /contact (2026-12-08)
 - ✅ Add "related articles" cards at bottom of each page (2026-02-22)
 - ✅ Add bought-starter.html to main navigation as Starter dropdown (2026-02-22)
 - ✅ Add print button and print stylesheet to recipe and focaccia pages (2026-02-22)
